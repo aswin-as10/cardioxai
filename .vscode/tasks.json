@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Backend (FastAPI + Uvicorn)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\backend\\venv\\Scripts\\python.exe",
+      "args": ["-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}\\backend",
+        "env": {
+          "JWT_SECRET_KEY": "cardioxai-local-development-secret-key-2026"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": [
+          {
+            "regexp": ".",
+            "file": 1,
+            "location": 2,
+            "message": 3
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Uvicorn running",
+          "endsPattern": "Application startup complete"
+        }
+      },
+      "presentation": {
+        "group": "cardioxai",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Start Frontend (Vite)",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}\\frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": [
+          {
+            "regexp": ".",
+            "file": 1,
+            "location": 2,
+            "message": 3
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "xai-heart-frontend",
+          "endsPattern": "Local:\\s+http://localhost:3000"
+        }
+      },
+      "presentation": {
+        "group": "cardioxai",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Start CardioXAI (Backend + Frontend)",
+      "dependsOn": [
+        "Start Backend (FastAPI + Uvicorn)",
+        "Start Frontend (Vite)"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# ── Core FastAPI + ASGI stack ─────────────────
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+email-validator
+python-multipart
+pyjwt
+bcrypt
+
+# ── ML, XAI & PDF Reporting ───────────────────
+scikit-learn
+numpy
+pandas
+joblib
+matplotlib
+reportlab
+
+# ── RAG Pipeline (torch-free) ─────────────────
+groq
+pdfplumber
+python-docx
