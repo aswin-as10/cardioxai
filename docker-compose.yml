@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: xai_backend
+    restart: unless-stopped
+    ports:
+      - "5000:10000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/cardioxai.db
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-your-super-secret-jwt-key-change-in-production}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+    networks:
+      - xai_net
+    volumes:
+      - ./backend/models:/app/models
+      - cardioxai_data:/app/data
+
+  frontend:
+    build: ./frontend
+    container_name: xai_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - xai_net
+
+networks:
+  xai_net:
+    driver: bridge
+
+volumes:
+  cardioxai_data:
